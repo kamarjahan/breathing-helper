@@ -1,36 +1,33 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: 'class', // <--- THIS IS THE MAGIC LINE
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    // This now covers both 'src' folder (if you have it) and root folder
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        oxford: "#0F172A",
-        gold: "#C5A059",
-        slate: {
-          light: "#F8FAFC",
-          gray: "#64748B",
-          dark: "#020617", // New super dark color for background
-          card: "#1E293B"  // New dark color for cards
-        },
+        bg: '#0F172A',
+        surface: '#1E293B',
+        primary: '#38BDF8',   // Light Blue
+        secondary: '#818CF8', // Indigo
+        accent: '#2DD4BF',    // Teal
+        Red: '#ff0000ff',
+        Yellow: '#fbff00ff',
+        Green: '#00ff37ff',
+        Blue: '#0400ffff',
+
+
+
       },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'fade-up': 'fadeUp 0.8s ease-out forwards',
+      scale: {
+        '175': '1.75',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        }
+      transitionDuration: {
+        '4000': '4000ms',
       }
     },
   },

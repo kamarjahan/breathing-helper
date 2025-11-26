@@ -3,43 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 15, 23, 42;
-}
-
-html {
-  scroll-behavior: smooth;
+  background: #0F172A;
+  color: #fff;
 }
 
 body {
-  font-family: sans-serif;
-  background: #F8FAFC;
-  color: #0F172A;
+  overflow: hidden; /* Prevent scrolling */
+  -webkit-tap-highlight-color: transparent; /* Remove mobile tap flicker */
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-::-webkit-scrollbar-thumb {
-  background: #64748B;
-  border-radius: 4px;
+/* Hardware Accelerated Ring Animation 
+   We use a simple CSS class to transition the stroke-dashoffset.
+   This is much lighter on the CPU than JavaScript animation loops.
+*/
+.ring-animate {
+  transition: stroke-dashoffset 4s linear;
+  will-change: stroke-dashoffset;
 }
 
-/* Market Ticker Animation */
-@keyframes scroll {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
-}
-
-.animate-ticker {
-  animation: scroll 25s linear infinite;
-  white-space: nowrap;
-  display: inline-block;
-}
-
-/* Pause on hover so people can read it */
-.animate-ticker:hover {
-  animation-play-state: paused;
+/* Smooth scaling for the breathing circle */
+.breath-transition {
+  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
